@@ -17,18 +17,25 @@ import { CampoTexto } from '@/components/campo-texto';
 import { Cores } from '@/constants/cores';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { cadastrar } from '@/services/auth.service';
+import { formatarTelefone, somenteDigitos, telefoneValido } from '@/utils/telefone';
 
 type Erros = {
     nome?: string;
+    telefone?: string;
     email?: string;
     senha?: string;
     confirmarSenha?: string;
 };
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-function validar(nome: string, email: string, senha: string, confirmarSenha: string): Erros {
+function validar(nome: string, telefone: string, email: string, senha: string, confirmarSenha: string): Erros {
     const erros: Erros = {};
     if (!nome.trim()) {
         erros.nome = 'O nome é obrigatório.';
+    }
+    if (!telefone) {
+        erros.telefone = 'O telefone é obrigatório.';
+    } else if (!telefoneValido(telefone)) {
+        erros.telefone = 'Digite o telefone com DDD.';
     }
     if (!email.trim()) {
         erros.email = 'O e-mail é obrigatório.';
@@ -65,6 +72,7 @@ function traduzirErro(mensagem: string) {
 export default function CadastroScreen() {
     // Valores digitados
     const [nome, setNome] = useState('');
+    const [telefone, setTelefone] = useState('');
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
     const [confirmarSenha, setConfirmarSenha] = useState('');
@@ -82,7 +90,7 @@ export default function CadastroScreen() {
     }
 
    async function handleCadastrar() {
-        const novosErros = validar(nome, email, senha, confirmarSenha);
+        const novosErros = validar(nome, telefone, email, senha, confirmarSenha);
         setErros(novosErros);
         setErroGeral('');
         if (Object.keys(novosErros).length > 0) {
@@ -90,7 +98,8 @@ export default function CadastroScreen() {
         }
         setCarregando(true);
         try {
-            const { user, session } = await cadastrar(nome.trim(), email, senha);
+            // O telefone vai para o banco só com os números: "11912345678"
+            const { user, session } = await cadastrar(nome.trim(), somenteDigitos(telefone), email, senha);
             if (user && user.identities?.length === 0) {
                 setErroGeral('Este e-mail já está cadastrado.');
                 return;
@@ -155,6 +164,18 @@ export default function CadastroScreen() {
                             value={nome}
                             onChangeText={setNome}
                             erro={erros.nome}
+                        />
+
+                        <CampoTexto
+                            rotulo="Telefone"
+                            icone="phone-outline"
+                            placeholder="(11) 91234-5678"
+                            keyboardType="phone-pad"
+                            autoComplete="tel"
+                            maxLength={15}
+                            value={telefone}
+                            onChangeText={(texto) => setTelefone(formatarTelefone(texto))}
+                            erro={erros.telefone}
                         />
 
                         <CampoTexto

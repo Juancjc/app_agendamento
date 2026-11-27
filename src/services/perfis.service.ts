@@ -1,11 +1,14 @@
 import { supabase } from '@/lib/supabase';
 
+// Os valores da coluna "tipo" (no banco é o enum tipo_perfil)
+export type TipoPerfil = 'cliente' | 'especialista';
+
 // Um perfil, no mesmo formato da tabela "perfis" do banco
 export type Perfil = {
     id: string;
     nome: string | null;
     telefone: string | null;
-    tipo: string | null;
+    tipo: TipoPerfil | null;
     foto_url: string | null;
 };
 

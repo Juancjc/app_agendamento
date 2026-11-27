@@ -15,17 +15,38 @@ import { ExternalLink } from './external-link';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 
-export default function AppTabs() {
+type AppTabsProps = {
+  especialista: boolean; // true = abas do especialista, false = abas do cliente
+};
+
+// Na web, a aba que não é renderizada some (e a rota dela também)
+export default function AppTabs({ especialista }: AppTabsProps) {
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="home" href="/home" asChild>
-            <TabButton>Home</TabButton>
+            <TabButton>Início</TabButton>
           </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+
+          {especialista ? (
+            <>
+              <TabTrigger name="agenda" href="/agenda" asChild>
+                <TabButton>Agenda</TabButton>
+              </TabTrigger>
+              <TabTrigger name="clinica" href="/clinica" asChild>
+                <TabButton>Clínica</TabButton>
+              </TabTrigger>
+            </>
+          ) : (
+            <TabTrigger name="consultas" href="/consultas" asChild>
+              <TabButton>Consultas</TabButton>
+            </TabTrigger>
+          )}
+
+          <TabTrigger name="perfil" href="/perfil" asChild>
+            <TabButton>Perfil</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -55,7 +76,7 @@ export function CustomTabList(props: TabListProps) {
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
+          Agendamento
         </ThemedText>
 
         {props.children}

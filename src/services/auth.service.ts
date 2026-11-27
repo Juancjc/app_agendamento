@@ -16,13 +16,15 @@ export async function usuarioLogado() {
     const { data } = await supabase.auth.getSession();
     return data.session?.user ?? null;
 }
-export async function cadastrar(nome: string, email: string, senha: string) {
+export async function cadastrar(nome: string, telefone: string, email: string, senha: string) {
     const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password: senha,
         options: {
+            // O trigger do banco copia esses dados para a tabela perfis
             data: {
                 nome,
+                telefone,
             },
         },
     });

@@ -1,5 +1,5 @@
-// Dados de exemplo da tela inicial.
-// Mais tarde eles podem vir de uma API; a tela não precisa mudar.
+// Os tipos de fisioterapia da Home (filtro da lista de especialistas).
+// O "nome" é o mesmo texto que fica salvo em especialistas.especialidade.
 import type { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import type { ComponentProps } from 'react';
 
@@ -13,34 +13,16 @@ export type TipoFisioterapia = {
   cor: string;
 };
 
-export type Especialista = {
-  id: string;
-  nome: string;
-  profissao: string;
-  nota: number;
-  votos: number;
-  foto: string;
-};
-
-export const usuario = {
-  nome: 'Teddy Falcão',
-  foto: 'https://randomuser.me/api/portraits/men/32.jpg',
-};
+// "todos" não é uma especialidade: é o filtro que mostra a lista inteira
+export const TODOS = 'todos';
 
 export const tiposFisioterapia: TipoFisioterapia[] = [
+  { id: TODOS, nome: 'Todos', icone: 'view-grid-outline', cor: '#14213D' },
   { id: 'esportiva', nome: 'Esportiva', icone: 'dumbbell', cor: '#1A7FE8' },
   { id: 'ortopedica', nome: 'Ortopédica', icone: 'bone', cor: '#16A37F' },
   { id: 'reumatologica', nome: 'Reumatológica', icone: 'hand-back-right-outline', cor: '#E0A800' },
   { id: 'trauma', nome: 'Trauma', icone: 'bandage', cor: '#3B6FD8' },
 ];
 
-export const especialistas: Especialista[] = [
-  {
-    id: '1',
-    nome: 'Dra. Carla Rodríguez',
-    profissao: 'Fisioterapeuta',
-    nota: 5,
-    votos: 87,
-    foto: 'https://randomuser.me/api/portraits/women/44.jpg',
-  },
-];
+// As especialidades que o especialista pode escolher na tela Clínica (todas menos "Todos")
+export const especialidades = tiposFisioterapia.filter((tipo) => tipo.id !== TODOS);
